@@ -1,0 +1,6 @@
+- externalId: {{ uc_oee_ds_external_id }}
+  name: asset:Overall Equipment Effectiveness Use Case
+  description: This dataset contains asset data for the Hamburg location.
+  writeProtected: false
+  metadata:
+    origin: cognite-toolkit
