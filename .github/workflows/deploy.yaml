@@ -52,10 +52,22 @@ jobs:
       ICAPI_EXTRACTORS_SOURCE_ID: ${{ vars.ICAPI_EXTRACTORS_SOURCE_ID }}
 
     steps:
+          
       - uses: actions/checkout@v4
+
+      - name: Check environment file
+        run: |
+          if [ -f .env ]; then
+            echo "Root .env file exists"
+          else
+            echo "Root .env file does not exist"
+          fi
+
       - name: Verify and Update Toolkit Authorization
         run: yes | cdf auth verify
+
       - name: Build Toolkit Configurations
         run: cdf build --env=${{ matrix.environment }}
+
       - name: Deploy Toolkit Configurations
         run: cdf deploy --env=${{ matrix.environment }}
