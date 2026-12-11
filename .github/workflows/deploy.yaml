@@ -55,7 +55,7 @@ jobs:
           
       - uses: actions/checkout@v4
 
-            - name: Check environment file
+      - name: Check environment file
         run: |
           for file in .env /installation/.env; do
             if [ -f "$file" ]; then
