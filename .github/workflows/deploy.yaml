@@ -53,8 +53,14 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-      - name: Verify and Update Toolkit Authorization
-        run: yes | cdf auth verify
+      - name: Check PROD secret availability
+        run: |
+          if [ -z "$IDP_CLIENT_SECRET" ]; then
+            echo "ERROR: IDP_CLIENT_SECRET is empty"
+            exit 1
+          else
+            echo "IDP_CLIENT_SECRET is available"
+          fi
       - name: Build Toolkit Configurations
         run: cdf build --env=${{ matrix.environment }}
       - name: Deploy Toolkit Configurations
